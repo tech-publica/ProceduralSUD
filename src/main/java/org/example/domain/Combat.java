@@ -1,4 +1,6 @@
-package org.example;
+package org.example.domain;
+
+import org.example.utils.OutputUtils;
 
 import java.util.Random;
 
@@ -12,15 +14,13 @@ public class Combat {
         int goblinDamage = 8;
         int goblinDodge = 10;
 
-        Utils.print();
-        Utils.print("A goblin attacks!");
-        Utils.print();
+        OutputUtils.print();
+        OutputUtils.print("A goblin attacks!");
+        OutputUtils.print();
 
-        for (int turn = 1;
-             Player.hp > 0 && goblinHp > 0;
-             turn++) {
+        for (int turn = 1; Player.hp > 0 && goblinHp > 0; turn++) {
 
-            Utils.print("===== TURN " + turn + " =====");
+            OutputUtils.print("===== TURN " + turn + " =====");
 
             // PLAYER ATTACK
 
@@ -28,24 +28,24 @@ public class Combat {
 
             if (playerRoll > goblinDodge) {
 
-                Utils.print("You hit the goblin!");
+                OutputUtils.print("You hit the goblin!");
 
                 goblinHp -= Player.damage;
 
-                Utils.print("Goblin HP: " + goblinHp);
+                OutputUtils.print("Goblin HP: " + goblinHp);
 
             }
             else {
 
-                Utils.print("The goblin dodges!");
+                OutputUtils.print("The goblin dodges!");
             }
 
             // GOBLIN DEFEATED
 
             if (goblinHp <= 0) {
 
-                Utils.print();
-                Utils.print("You defeated the goblin!");
+                OutputUtils.print();
+                OutputUtils.print("You defeated the goblin!");
 
                 return true;
             }
@@ -56,16 +56,16 @@ public class Combat {
 
             if (goblinRoll > Player.dodge) {
 
-                Utils.print("The goblin hits you!");
+                OutputUtils.print("The goblin hits you!");
 
                 Player.hp -= goblinDamage;
 
-                Utils.print("Player HP: " + Player.hp);
+                OutputUtils.print("Player HP: " + Player.hp);
 
             }
             else {
 
-                Utils.print("You dodge the attack!");
+                OutputUtils.print("You dodge the attack!");
             }
 
             // PLAYER DEFEATED
@@ -74,13 +74,13 @@ public class Combat {
 
                 Player.alive = false;
 
-                Utils.print();
-                Utils.print("You died!");
+                OutputUtils.print();
+                OutputUtils.print("You died!");
 
                 return false;
             }
 
-            Utils.print();
+            OutputUtils.print();
         }
 
         return false;

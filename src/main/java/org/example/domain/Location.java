@@ -1,4 +1,6 @@
-package org.example;
+package org.example.domain;
+
+import org.example.utils.OutputUtils;
 
 import java.util.Scanner;
 
@@ -12,36 +14,47 @@ public class Location {
 
     public static void village() {
 
+        boolean firstVisit=true;
+
         while (true) {
 
-            Utils.showPlayerStats();
-            Utils.print("""
+            OutputUtils.showPlayerStats();
+            if(firstVisit) {
+                OutputUtils.print("""
                     ================== Cozy Home Village =================
-                    You ae in you peaceful village surrounded by lush forests and rolling hills.
+                             You are in you peaceful village surrounded by lush forests and rolling hills.
                     The villagers are friendly and welcoming, always ready to share stories and offer help to travelers.
                     """);
-            Utils.print("1 - Go to forest");
-            Utils.print("2 - Go to tavern");
-            Utils.print("2 - View inventory");
-            Utils.print("3 - Quit");
+                firstVisit = false;
+            } else {
+                OutputUtils.print("You're back to the old village");
+            }
+
+            OutputUtils.print("1 - Go to forest");
+            OutputUtils.print("2 - Go to tavern");
+            OutputUtils.print("3 - Go to castle");
+            OutputUtils.print("4 - View inventory");
+            OutputUtils.print("5 - Quit");
 
             int choice = scanner.nextInt();
 
             switch (choice) {
-
                 case 1:
                     forest();
                     break;
                 case 2:
-                    Inventory.showInventory();
+                    getDrunk();
                     break;
                 case 3:
-                    getDrunk();
+                    castle();
+                    break;
                 case 4:
+                    Inventory.showInventory();
+                    break;
+                case 5:
                     System.exit(0);
-
                 default:
-                    Utils.print("Invalid choice.");
+                    OutputUtils.print("Invalid choice.");
             }
         }
     }
@@ -50,13 +63,13 @@ public class Location {
 
     public static void forest() {
 
-        Utils.print();
-        Utils.print("You enter the forest.");
+        OutputUtils.print();
+        OutputUtils.print("You enter the forest.");
 
         if (!swordFound) {
 
-            Utils.print("You found an Iron Sword!");
-            Utils.print("Damage +5");
+            OutputUtils.print("You found an Iron Sword!");
+            OutputUtils.print("Damage +5");
 
             Inventory.addItem("Iron Sword");
 
@@ -67,9 +80,9 @@ public class Location {
 
         while (true) {
 
-            Utils.print();
-            Utils.print("1 - Enter cave");
-            Utils.print("2 - Return to village");
+            OutputUtils.print();
+            OutputUtils.print("1 - Enter cave");
+            OutputUtils.print("2 - Return to village");
 
             int choice = scanner.nextInt();
 
@@ -83,15 +96,15 @@ public class Location {
                     return;
 
                 default:
-                    Utils.print("Invalid choice.");
+                    OutputUtils.print("Invalid choice.");
             }
         }
     }
 
     public static void cave() {
 
-        Utils.print();
-        Utils.print("You enter a dark cave.");
+        OutputUtils.print();
+        OutputUtils.print("You enter a dark cave.");
 
         boolean victory = Combat.fightGoblin();
 
@@ -103,8 +116,8 @@ public class Location {
 
         if (!keyFound) {
 
-            Utils.print();
-            Utils.print("The goblin dropped a Silver Key!");
+            OutputUtils.print();
+            OutputUtils.print("The goblin dropped a Silver Key!");
 
             Inventory.addItem("Silver Key");
 
@@ -116,27 +129,27 @@ public class Location {
 
     public static void castle() {
 
-        Utils.print();
-        Utils.print("You arrive at the castle.");
+        OutputUtils.print();
+        OutputUtils.print("You arrive at the castle.");
 
         if (keyFound) {
 
-            Utils.print("You use the Silver Key.");
-            Utils.print("The gate opens.");
-            Utils.print();
-            Utils.print("YOU FOUND THE GOLDEN CROWN!");
-            Utils.print("YOU WIN!");
+            OutputUtils.print("You use the Silver Key.");
+            OutputUtils.print("The gate opens.");
+            OutputUtils.print();
+            OutputUtils.print("YOU FOUND THE GOLDEN CROWN!");
+            OutputUtils.print("YOU WIN!");
 
         }
         else {
 
-            Utils.print("The gate is locked.");
+            OutputUtils.print("The gate is locked.");
         }
     }
 
 
     private static void getDrunk() {
-        Utils.print("""
+        OutputUtils.print("""
         You decide to get drunk at the local tavern. You spend the night drinking and partying with the villagers.
         The next morning, you wake up with a terrible hangover and realize that you missed out on an adventure.
         """);
@@ -146,8 +159,8 @@ public class Location {
 
     public static void gameOver() {
 
-        Utils.print();
-        Utils.print("===== GAME OVER =====");
+        OutputUtils.print();
+        OutputUtils.print("===== GAME OVER =====");
 
         System.exit(0);
     }

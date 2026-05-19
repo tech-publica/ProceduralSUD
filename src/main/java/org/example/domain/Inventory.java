@@ -1,4 +1,6 @@
-package org.example;
+package org.example.domain;
+
+import org.example.utils.OutputUtils;
 
 public class Inventory {
 
@@ -13,29 +15,29 @@ public class Inventory {
             items[size] = item;
             size++;
 
-            Utils.print(item + " added to inventory.");
+            OutputUtils.print(item + " added to inventory.");
         }
         else {
 
-            Utils.print("Inventory full!");
+            OutputUtils.print("Inventory full!");
         }
     }
 
     public static void showInventory() {
 
-        Utils.print();
-        Utils.print("===== INVENTORY =====");
+        OutputUtils.print();
+        OutputUtils.print("===== INVENTORY =====");
 
         if (size == 0) {
 
-            Utils.print("Inventory is empty.");
+            OutputUtils.print("Inventory is empty.");
         }
 
         for (int i = 0; i < size; i++) {
 
-            Utils.print("- " + items[i]);
+            OutputUtils.print("- " + items[i]);
         }
 
-        Utils.print();
+        OutputUtils.print();
     }
 }

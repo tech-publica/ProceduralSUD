@@ -1,13 +1,13 @@
-package org.example;
+package org.example.domain;
 
 public class Player {
 
-    static int hp = 100;
+    public static int hp = 100;
 
-    static int damage = 10;
+    public static int damage = 10;
 
-    static int dodge = 15;
+    public static int dodge = 15;
 
-    static boolean alive = true;
+    public static boolean alive = true;
 
 }

@@ -1,6 +1,8 @@
-package org.example;
+package org.example.utils;
 
-public class Utils {
+import org.example.domain.Player;
+
+public class OutputUtils {
 
     public static void print(String message) {
         System.out.println(message);
@@ -12,18 +14,18 @@ public class Utils {
 
     public static void printTitle() {
 
-        Utils.print("=================================");
-        Utils.print("      THE LOST KINGDOM");
-        Utils.print("=================================");
-        Utils.print();
+        OutputUtils.print("=================================");
+        OutputUtils.print("      THE LOST KINGDOM");
+        OutputUtils.print("=================================");
+        OutputUtils.print();
     }
 
     public static void showPlayerStats() {
 
-        Utils.print();
-        Utils.print("===== PLAYER =====");
-        Utils.print("HP: " + Player.hp);
-        Utils.print("Damage: " + Player.damage);
-        Utils.print("Dodge: " + Player.dodge);
+        OutputUtils.print();
+        OutputUtils.print("===== PLAYER =====");
+        OutputUtils.print("HP: " + Player.hp);
+        OutputUtils.print("Damage: " + Player.damage);
+        OutputUtils.print("Dodge: " + Player.dodge);
     }
 }
